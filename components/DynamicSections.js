@@ -41,17 +41,17 @@ function DynamicSections() {
 
         <div className="card">
           {/* Tabs Header */}
-          <div className="flex border-b border-gray-200 overflow-x-auto bg-gray-50 rounded-t-xl">
+          <div className="flex border-b-4 border-black overflow-x-auto bg-gray-100">
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 min-w-[150px] py-4 px-6 flex items-center justify-center font-medium text-sm transition-all
+                className={`flex-1 min-w-[150px] py-4 px-6 flex items-center justify-center font-black text-sm uppercase transition-all border-r-4 border-black last:border-r-0
                   ${activeTab === tab.id 
-                    ? 'bg-white text-[var(--primary)] border-b-2 border-[var(--primary)] shadow-sm' 
-                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100 border-b-2 border-transparent'}`}
+                    ? 'bg-[var(--secondary)] text-black border-b-4 border-black' 
+                    : 'bg-white text-black hover:bg-gray-200 border-b-4 border-transparent'}`}
               >
-                <div className={`icon-${tab.icon} mr-2 text-lg`}></div>
+                <div className={`icon-${tab.icon} mr-2 text-xl`}></div>
                 {tab.label}
               </button>
             ))}
@@ -59,34 +59,34 @@ function DynamicSections() {
 
           {/* Tab Content */}
           <div className="bg-white">
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y-4 divide-black">
               {data[activeTab].map((item, idx) => (
-                <li key={idx} className="p-6 hover:bg-blue-50/50 transition-colors flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                <li key={idx} className="p-6 hover:bg-[var(--accent)] transition-colors flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="text-sm font-medium text-gray-500 flex items-center bg-gray-100 px-2.5 py-0.5 rounded">
-                        <div className="icon-calendar text-sm mr-1.5 opacity-70"></div>
+                      <span className="text-sm font-bold text-black border-2 border-black flex items-center bg-white px-2 py-1 shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                        <div className="icon-calendar text-base mr-1.5"></div>
                         {item.date}
                       </span>
-                      <span className={`text-xs px-2.5 py-1 rounded-md font-semibold tracking-wide uppercase ${getStatusColor(item.status)}`}>
+                      <span className={`text-xs px-2 py-1 font-black border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase ${getStatusColor(item.status)}`}>
                         {item.status}
                       </span>
                     </div>
-                    <a href="#" className="text-lg font-bold text-gray-900 hover:text-[var(--primary)] transition-colors line-clamp-2 mt-1">
+                    <a href="#" className="text-xl font-black text-black hover:underline transition-colors line-clamp-2 mt-2">
                       {item.title}
                     </a>
-                    <div className="text-sm font-medium text-gray-500 mt-2 flex items-center">
-                      <div className="icon-file-text text-sm mr-1.5 opacity-70"></div>
-                      Reference No: <span className="text-gray-900 ml-1">{item.ref}</span>
+                    <div className="text-sm font-bold text-black mt-3 flex items-center">
+                      <div className="icon-file-text text-base mr-1.5"></div>
+                      Reference No: <span className="bg-black text-white px-2 ml-2">{item.ref}</span>
                     </div>
                   </div>
                   
-                  <div className="flex gap-2 w-full sm:w-auto mt-4 sm:mt-0">
-                    <button className="btn-outline flex-1 sm:flex-none flex items-center justify-center px-4 py-2">
+                  <div className="flex gap-4 w-full sm:w-auto mt-4 sm:mt-0">
+                    <button className="btn-outline flex-1 sm:flex-none flex items-center justify-center px-4 py-2 text-sm">
                       <div className="icon-eye mr-2"></div>
                       View
                     </button>
-                    <button className="btn-primary flex-1 sm:flex-none flex items-center justify-center px-4 py-2">
+                    <button className="btn-primary flex-1 sm:flex-none flex items-center justify-center px-4 py-2 text-sm">
                       <div className="icon-download mr-2"></div>
                       PDF
                     </button>
@@ -95,10 +95,10 @@ function DynamicSections() {
               ))}
             </ul>
           </div>
-          <div className="bg-gray-50 p-4 border-t border-gray-200 text-center rounded-b-xl">
-            <a href="#" className="inline-flex items-center justify-center text-[var(--primary)] font-semibold hover:text-[var(--primary-dark)] hover:underline transition-colors">
+          <div className="bg-gray-100 p-6 border-t-4 border-black text-center">
+            <a href="#" className="inline-flex items-center justify-center text-black font-black uppercase hover:underline hover:text-[var(--primary)] transition-colors text-lg">
               View All {tabs.find(t => t.id === activeTab).label}
-              <div className="icon-arrow-right ml-1.5 text-sm"></div>
+              <div className="icon-arrow-right ml-2 text-xl"></div>
             </a>
           </div>
         </div>

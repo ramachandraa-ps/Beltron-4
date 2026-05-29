@@ -10,11 +10,11 @@
 - **Government Depts:** Service Requests, Project Tracking.
 - **Search-First Paradigm:** Centralized, AI-powered predictive search on the hero section.
 
-## 3. UI/UX Design System (Holographic / Cyberpunk)
-- **Guidelines:** Adopting a Futuristic Cyberpunk UI. Heavy use of dark backgrounds, neon glowing effects (cyan/magenta), sharp edges, holographic grid overlays, and translucent panels.
-- **Colors:** Base background (`#050505`), Neon Cyan (`#00f3ff`), Neon Magenta (`#ff00ff`).
-- **Typography:** Poppins (with uppercase tech tracking for headers).
-- **Data Visualization:** Chart.js powered real-time metrics dashboard optimized for dark mode and neon lines.
+## 3. UI/UX Design System (Brutalism - Digital & Soft)
+- **Guidelines:** Adopting a Soft Digital Brutalist UI. Emphasizes raw aesthetics with a playful modern twist: heavy, solid black borders, solid offset shadows, stark background colors, and high-contrast bold typography.
+- **Colors:** Base background (`#f0f0eb`), Primary Pink (`#ff3366`), Accent Cyan (`#33ccff`), Secondary Yellow (`#ffcc00`).
+- **Typography:** Poppins (heavy/black weights, high contrast).
+- **Data Visualization:** Chart.js powered real-time metrics dashboard optimized for stark contrast.
 
 ## 4. Technical Architecture & Compliance
 - **GIGW Compliance:** Standard footer structure, policies, RTI links.

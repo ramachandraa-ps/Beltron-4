@@ -28,42 +28,36 @@
     <style type="text/tailwindcss">
     @layer theme {
         :root {
-            --primary: #00f3ff; 
-            --primary-dark: #00b3cc; 
-            --secondary: #0a0a0c; 
-            --accent: #ff00ff; 
-            --text-main: #e0ffff; 
-            --text-muted: #8b9bb4; 
-            --bg-body: #050505;
-            --ux4g-border: rgba(0, 243, 255, 0.3);
-            --neon-glow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
-            --neon-glow-accent: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+            --primary: #ff3366; 
+            --primary-dark: #e62e5c; 
+            --secondary: #ffcc00; 
+            --accent: #33ccff; 
+            --text-main: #000000; 
+            --text-muted: #333333; 
+            --bg-body: #f0f0eb;
+            --border-color: #000000;
         }
         
         .high-contrast {
-            --primary: #ffffff;
-            --primary-dark: #cccccc;
-            --secondary: #000000;
+            --primary: #000000;
+            --primary-dark: #000000;
+            --secondary: #ffff00;
             --accent: #ffff00;
             --text-main: #ffffff;
             --text-muted: #cccccc;
             --bg-body: #000000;
-            --ux4g-border: #ffffff;
-            --neon-glow: none;
-            --neon-glow-accent: none;
+            --border-color: #ffffff;
         }
     }
 
     @layer base {
         body {
             @apply bg-[var(--bg-body)] text-[var(--text-main)] font-sans antialiased transition-colors duration-300;
-            background-image: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
+            background-image: none;
         }
         h1, h2, h3, h4, h5, h6 {
-            @apply font-bold text-white tracking-widest uppercase;
-            text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+            @apply font-black text-black uppercase tracking-tight;
+            text-shadow: none;
         }
         h1 { @apply text-4xl md:text-5xl; }
         h2 { @apply text-3xl md:text-4xl; }
@@ -72,26 +66,22 @@
 
     @layer components {
         .btn-primary {
-            @apply bg-transparent border border-[var(--primary)] text-[var(--primary)] px-6 py-2.5 text-sm font-bold uppercase tracking-widest shadow-[var(--neon-glow)] hover:bg-[var(--primary)] hover:text-black transition-all duration-300 focus:outline-none relative overflow-hidden;
+            @apply bg-[var(--primary)] border-4 border-[var(--border-color)] text-white px-6 py-2.5 text-base font-black uppercase shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all duration-150 focus:outline-none rounded-none;
         }
         .btn-accent {
-            @apply bg-transparent border border-[var(--accent)] text-[var(--accent)] px-6 py-2.5 text-sm font-bold uppercase tracking-widest shadow-[var(--neon-glow-accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-300 focus:outline-none relative overflow-hidden;
+            @apply bg-[var(--secondary)] border-4 border-[var(--border-color)] text-black px-6 py-2.5 text-base font-black uppercase shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all duration-150 focus:outline-none rounded-none;
         }
         .btn-outline {
-            @apply bg-[var(--secondary)] border border-gray-700 text-[var(--text-main)] px-6 py-2.5 text-sm font-bold uppercase tracking-widest hover:border-[var(--primary)] hover:shadow-[var(--neon-glow)] transition-all duration-300 focus:outline-none;
+            @apply bg-white border-4 border-[var(--border-color)] text-black px-6 py-2.5 text-base font-black uppercase shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:bg-[var(--accent)] hover:-translate-y-1 hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all duration-150 focus:outline-none rounded-none;
         }
         .card {
-            @apply bg-[rgba(10,10,12,0.8)] backdrop-blur-md border border-[var(--ux4g-border)] shadow-[0_0_15px_rgba(0,243,255,0.1)] hover:shadow-[var(--neon-glow)] transition-all duration-300 overflow-hidden relative;
-        }
-        .card::before {
-            content: '';
-            @apply absolute top-0 left-0 w-2 h-full bg-[var(--primary)] opacity-50;
+            @apply bg-white border-4 border-[var(--border-color)] shadow-[8px_8px_0px_rgba(0,0,0,1)] transition-all duration-150 overflow-hidden relative rounded-none;
         }
         .accessibility-btn {
-            @apply p-1.5 text-sm text-[var(--text-main)] bg-transparent border border-gray-700 hover:border-[var(--primary)] hover:text-[var(--primary)] hover:shadow-[var(--neon-glow)] focus:outline-none transition-all;
+            @apply p-1.5 text-sm font-bold text-black bg-white border-2 border-black hover:bg-[var(--secondary)] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] focus:outline-none transition-all rounded-none;
         }
         .form-input {
-            @apply bg-[rgba(0,0,0,0.5)] text-[var(--primary)] text-sm border border-gray-700 focus:border-[var(--primary)] focus:shadow-[var(--neon-glow)] block w-full p-3 focus:outline-none focus:ring-0 transition-all placeholder-gray-600;
+            @apply bg-white text-black font-medium text-base border-4 border-[var(--border-color)] shadow-[6px_6px_0px_rgba(0,0,0,1)] block w-full p-4 focus:outline-none focus:ring-0 focus:-translate-y-1 focus:shadow-[8px_8px_0px_rgba(0,0,0,1)] transition-all placeholder-gray-500 rounded-none;
         }
     }
     </style>
