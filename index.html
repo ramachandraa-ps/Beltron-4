@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BELTRON - Bihar State Electronics Development Corporation Ltd.</title>
+    <meta name="description" content="Official website of Bihar State Electronics Development Corporation Ltd. (BELTRON), leading digital transformation and e-governance in Bihar.">
+    
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary: #00f3ff; 
+            --primary-dark: #00b3cc; 
+            --secondary: #0a0a0c; 
+            --accent: #ff00ff; 
+            --text-main: #e0ffff; 
+            --text-muted: #8b9bb4; 
+            --bg-body: #050505;
+            --ux4g-border: rgba(0, 243, 255, 0.3);
+            --neon-glow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+            --neon-glow-accent: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+        
+        .high-contrast {
+            --primary: #ffffff;
+            --primary-dark: #cccccc;
+            --secondary: #000000;
+            --accent: #ffff00;
+            --text-main: #ffffff;
+            --text-muted: #cccccc;
+            --bg-body: #000000;
+            --ux4g-border: #ffffff;
+            --neon-glow: none;
+            --neon-glow-accent: none;
+        }
+    }
+
+    @layer base {
+        body {
+            @apply bg-[var(--bg-body)] text-[var(--text-main)] font-sans antialiased transition-colors duration-300;
+            background-image: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            @apply font-bold text-white tracking-widest uppercase;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+        }
+        h1 { @apply text-4xl md:text-5xl; }
+        h2 { @apply text-3xl md:text-4xl; }
+        h3 { @apply text-2xl md:text-3xl; }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-transparent border border-[var(--primary)] text-[var(--primary)] px-6 py-2.5 text-sm font-bold uppercase tracking-widest shadow-[var(--neon-glow)] hover:bg-[var(--primary)] hover:text-black transition-all duration-300 focus:outline-none relative overflow-hidden;
+        }
+        .btn-accent {
+            @apply bg-transparent border border-[var(--accent)] text-[var(--accent)] px-6 py-2.5 text-sm font-bold uppercase tracking-widest shadow-[var(--neon-glow-accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-300 focus:outline-none relative overflow-hidden;
+        }
+        .btn-outline {
+            @apply bg-[var(--secondary)] border border-gray-700 text-[var(--text-main)] px-6 py-2.5 text-sm font-bold uppercase tracking-widest hover:border-[var(--primary)] hover:shadow-[var(--neon-glow)] transition-all duration-300 focus:outline-none;
+        }
+        .card {
+            @apply bg-[rgba(10,10,12,0.8)] backdrop-blur-md border border-[var(--ux4g-border)] shadow-[0_0_15px_rgba(0,243,255,0.1)] hover:shadow-[var(--neon-glow)] transition-all duration-300 overflow-hidden relative;
+        }
+        .card::before {
+            content: '';
+            @apply absolute top-0 left-0 w-2 h-full bg-[var(--primary)] opacity-50;
+        }
+        .accessibility-btn {
+            @apply p-1.5 text-sm text-[var(--text-main)] bg-transparent border border-gray-700 hover:border-[var(--primary)] hover:text-[var(--primary)] hover:shadow-[var(--neon-glow)] focus:outline-none transition-all;
+        }
+        .form-input {
+            @apply bg-[rgba(0,0,0,0.5)] text-[var(--primary)] text-sm border border-gray-700 focus:border-[var(--primary)] focus:shadow-[var(--neon-glow)] block w-full p-3 focus:outline-none focus:ring-0 transition-all placeholder-gray-600;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/javascript">
+        const ChartJS = window.Chart;
+    </script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/HeroSearch.js"></script>
+    <script type="text/babel" src="components/Authorities.js"></script>
+    <script type="text/babel" src="components/Services.js"></script>
+    <script type="text/babel" src="components/DynamicSections.js"></script>
+    <script type="text/babel" src="components/ImpactMetrics.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
